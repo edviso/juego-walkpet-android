@@ -21,8 +21,8 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./iconos/icono-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="./iconos/apple-180.png">
-  <script type="module" crossorigin src="./assets/index-DZgDj0ft.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-1X9ET4el.css">
+  <script type="module" crossorigin src="./assets/index-B-9bTUir.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DUlkxVa1.css">
 </head>
 <body>
 <canvas id="lienzo" tabindex="0" role="img" aria-label="Tu mascota en 3D. Tócala para acariciarla, arrastra para girar y pellizca para acercar."></canvas>
@@ -32,6 +32,10 @@
     <span class="quien"><b id="nombre"></b><span><b id="pasos">0</b> <span id="meta"></span></span></span>
   </button>
   <button id="menu" type="button" aria-label="Menú"></button>
+  <div id="logros">
+    <button id="nivel" type="button"><span><b>Nivel 1</b><span class="nivel"><i></i></span></span></button>
+    <button id="monedas" type="button"><b>0</b><span>Tienda</span></button>
+  </div>
 </header>
 <div id="partida"><div id="cinco" role="img" aria-label="Ninguna atrapada"></div><button id="salir" type="button">Salir</button><div id="reloj"><i></i></div></div>
 <p id="aviso" role="status"></p>
@@ -43,7 +47,7 @@
     <button id="jugar" type="button"><span>Jugar</span><span class="nivel"><i></i></span></button>
   </div>
 </main>
-<dialog id="hoja" aria-labelledby="titulo"><div class="cabeza"><button id="vuelve" type="button" aria-label="Volver"></button><h2 id="titulo" tabindex="-1"></h2><button id="cierra" type="button" aria-label="Cerrar"></button></div><div id="cuerpo"></div></dialog>
+<dialog id="hoja" aria-labelledby="titulo" closedby="closerequest"><div class="cabeza"><button id="vuelve" type="button" aria-label="Volver"></button><h2 id="titulo" tabindex="-1"></h2><span id="junto"></span><button id="cierra" type="button" aria-label="Cerrar"></button></div><div id="cuerpo"></div></dialog>
 <div id="carga" role="status"><img src="./iconos/icono-192.png" alt="" width="112" height="112"><i></i><span>Despertando al tigre…</span></div>
 </body>
 </html>
