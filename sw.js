@@ -1,0 +1,39 @@
+/* Guarda el juego entero en el teléfono: así se abre al instante y sin conexión. Viene de Cuatro Mundos.
+   Cada versión tiene su propio almacén. La nueva se descarga aparte, cada archivo se comprueba con su huella, y solo entra entera
+   y cuando el juego lo pide (aplicacion.js): nunca se mezclan dos versiones ni se corta una partida. Lo de /api/ no se guarda jamás.
+   La versión y la lista las escribe herramientas/publicar.mjs. */
+const VERSION = 'bbcae9f525', ARCHIVOS = {"assets/index-1X9ET4el.css":"cc16e60c251f","assets/index-Crrm7iUx.js":"a8462519dc90","iconos/apple-180.png":"4454947cee21","iconos/icono-192.png":"ba1354663f0c","iconos/icono-512.png":"4b1095305f2d","iconos/recortable-512.png":"d57bc0dc1a95","index.html":"9328f1d77159","licencias.txt":"ab8f3b508855","manifest.json":"44bcccf6ab39","tigre/amor.png":"b85ba0898699","tigre/barro.png":"f3f6a27aa91b","tigre/ceja.png":"9e878a49539b","tigre/cielo_dia.webp":"f767c75a0f5d","tigre/cielo_noche.webp":"66618ec902b5","tigre/forma.bin":"2a7da6f500f6","tigre/forma.json":"4d874dc9a87d","tigre/globo.png":"5711b6956a59","tigre/ojo.webp":"40d5617e830f","tigre/piel.webp":"f0d0bcaa6d65","tigre/sitio.json":"bb7d20e2033e","tigre/zeta.png":"53c8dd292b82"};
+// las dos copias públicas comparten dirección (edviso.github.io) y este almacén: la de Android lleva otro nombre, para que ninguna borre lo de la otra
+const MIO = 'pasos-walkpet-', ALMACEN = MIO + VERSION, AQUI = new URL('./', location).pathname;
+
+const huella = async (datos) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', datos), 0, 6), (b) => b.toString(16).padStart(2, '0')).join('');
+
+/** Un archivo que coincide con su huella: el de la versión anterior si no ha cambiado o, si no, el de la red. */
+async function traer(nombre, suya, viejos) {
+  for (const v of viejos) { const r = await v.match(nombre); if (r && await huella(await r.clone().arrayBuffer()) === suya) return r; }
+  for (const cache of ['default', 'reload']) {            // si lo que había guardado el navegador no sirve, se pide otra vez sin mirarlo
+    const r = await fetch(`${nombre}?v=${VERSION}`, { cache, priority: 'low' }), datos = r.ok ? await r.arrayBuffer() : null;
+    if (datos && await huella(datos) === suya) return new Response(datos, { headers: ['content-type', 'content-security-policy'].filter((h) => r.headers.has(h)).map((h) => [h, r.headers.get(h)]) });
+  }
+  throw new Error(`No llegó bien ${nombre}`);
+}
+
+addEventListener('install', (e) => e.waitUntil((async () => {
+  const mio = await caches.open(ALMACEN), viejos = await Promise.all((await caches.keys()).filter((k) => k.startsWith(MIO) && k !== ALMACEN).map((k) => caches.open(k)));
+  // si una descarga anterior se quedó a medias, sigue donde iba; y si ahora falla alguno, espera a que los demás queden guardados
+  const todos = await Promise.allSettled(Object.entries(ARCHIVOS).map(async ([nombre, suya]) => { if (!await mio.match(nombre)) await mio.put(nombre, await traer(nombre, suya, viejos)); }));
+  const mal = todos.find((r) => r.status === 'rejected'); if (mal) throw mal.reason;
+})()));
+
+addEventListener('activate', (e) => e.waitUntil((async () => {
+  for (const k of await caches.keys()) if (k.startsWith(MIO) && k !== ALMACEN) await caches.delete(k);
+  await clients.claim();
+})()));
+
+addEventListener('message', (e) => { if (e.data === 'entra') skipWaiting(); });
+
+addEventListener('fetch', (e) => {
+  const { origin, pathname } = new URL(e.request.url), nombre = pathname.slice(AQUI.length) || 'index.html';
+  if (e.request.method !== 'GET' || origin !== location.origin || !pathname.startsWith(AQUI) || !Object.hasOwn(ARCHIVOS, nombre)) return;
+  e.respondWith(caches.open(ALMACEN).then((a) => a.match(nombre)).then((r) => r ?? fetch(e.request)));
+});

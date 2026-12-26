@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WalkPet 3D</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WalkPet 3D">
+<meta property="og:description" content="Un tigre que se alegra cuando caminas.">
+<meta property="og:url" content="https://edviso.github.io/juego-walkpet-android/">
+<meta property="og:image" content="https://edviso.github.io/juego-walkpet-android/iconos/icono-512.png">
+<meta name="description" content="Una mascota en 3D que se alegra cuando caminas.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#7cb9e4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2b2438" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WalkPet">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./iconos/icono-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="./iconos/apple-180.png">
+  <script type="module" crossorigin src="./assets/index-Crrm7iUx.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-1X9ET4el.css">
+</head>
+<body>
+<canvas id="lienzo" tabindex="0" role="img" aria-label="Tu mascota en 3D. Tócala para acariciarla, arrastra para girar y pellizca para acercar."></canvas>
+<header id="arriba">
+  <button id="ficha" type="button">
+    <span class="aro"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22.500"/><circle id="avance" cx="26" cy="26" r="22.500" pathLength="100" stroke-dasharray="0 100"/></svg></span>
+    <span class="quien"><b id="nombre"></b><span><b id="pasos">0</b> <span id="meta"></span></span></span>
+  </button>
+  <button id="menu" type="button" aria-label="Menú"></button>
+</header>
+<div id="partida"><div id="cinco" role="img" aria-label="Ninguna atrapada"></div><button id="salir" type="button">Salir</button><div id="reloj"><i></i></div></div>
+<p id="aviso" role="status"></p>
+<main id="panel">
+  <p id="dice" aria-live="polite"></p>
+  <div id="cuidados">
+    <button id="comer" type="button"><span>Comer</span><span class="nivel"><i></i></span></button>
+    <button id="asear" type="button"><span>Asear</span><span class="nivel"><i></i></span></button>
+    <button id="jugar" type="button"><span>Jugar</span><span class="nivel"><i></i></span></button>
+  </div>
+</main>
+<dialog id="hoja" aria-labelledby="titulo"><div class="cabeza"><button id="vuelve" type="button" aria-label="Volver"></button><h2 id="titulo" tabindex="-1"></h2><button id="cierra" type="button" aria-label="Cerrar"></button></div><div id="cuerpo"></div></dialog>
+<div id="carga" role="status"><img src="./iconos/icono-192.png" alt="" width="112" height="112"><i></i><span>Despertando al tigre…</span></div>
+</body>
+</html>
